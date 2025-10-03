@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Management - Question Bank Management</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <strong></strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/quizzes">Quizzes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/questions">Questions</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="container-fluid mt-4">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Quiz Management</h1>
+                        <a href="/quizzes/create" class="btn btn-primary btn-lg">
+                            <i class="bi bi-plus-circle"></i> Create New Quiz
+                        </a>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="row">
+                <div class="col-12">
+                    <% if (quizzes && quizzes.length > 0) { %>
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="bi bi-list-ul"></i> List of Quizzes</h5>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="list-group list-group-flush">
+                                    <% quizzes.forEach(quiz => { %>
+                                        <div class="list-group-item">
+                                            <div class="d-flex w-100 justify-content-between align-items-start">
+                                                <div class="flex-grow-1">
+                                                    <h5 class="mb-2 text-primary"><%= quiz.title %></h5>
+                                                    <p class="mb-2 text-muted"><%= quiz.description %></p>
+                                                    <div class="d-flex align-items-center">
+                                                        <span class="badge bg-info me-2">
+                                                            <i class="bi bi-question-circle"></i> 
+                                                            <%= quiz.questions ? quiz.questions.length : 0 %> Questions
+                                                        </span>
+                                                        <small class="text-muted">
+                                                            <i class="bi bi-calendar"></i> Created recently
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                                <div class="btn-group" role="group">
+                                                    <a href="/quizzes/<%= quiz._id %>" class="btn btn-outline-primary btn-sm">
+                                                        <i class="bi bi-eye"></i> View
+                                                    </a>
+                                                    <a href="/quizzes/<%= quiz._id %>/edit" class="btn btn-outline-warning btn-sm">
+                                                        <i class="bi bi-pencil"></i> Edit
+                                                    </a>
+                                                    <form method="POST" action="/quizzes/<%= quiz._id %>?_method=DELETE" style="display: inline;">
+                                                        <button type="submit" class="btn btn-outline-danger btn-sm" 
+                                                                onclick="return confirm('Are you sure you want to delete this quiz?')">
+                                                            <i class="bi bi-trash"></i> Delete
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <% }); %>
+                                </div>
+                            </div>
+                        </div>
+                    <% } else { %>
+                        <div class="card shadow-sm">
+                            <div class="card-body text-center py-5">
+                                <i class="bi bi-clipboard-data display-1 text-muted mb-3"></i>
+                                <h4 class="text-muted">No quizzes found</h4>
+                                <p class="text-muted mb-4">Start by creating your first quiz to get started!</p>
+                                <a href="/quizzes/create" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-plus-circle"></i> Create New Quiz
+                                </a>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="bg-dark text-light text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 FPT University - Question Bank Management System</p>
+            <p class="mb-0">Assignment 2 - SDN302</p>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</body>
+</html>
